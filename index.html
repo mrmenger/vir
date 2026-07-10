@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZT-7 Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="scanlines"></div>
+
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo" id="logoBtn">
+                <span class="logo-pixel">▓</span>
+                <span class="logo-text">ZT-7 <span class="logo-verse">GAMES</span></span>
+                <span class="logo-pixel">▓</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-page="home">🏠 ГЛАВНАЯ</a>
+                <a href="#" class="nav-link" data-page="games">🎮 ИГРЫ</a>
+                <a href="#" class="nav-link" data-page="admin" id="adminNavLink" style="display:none">⚙️ АДМИН</a>
+            </nav>
+            <div class="header-right">
+                <div id="guestBlock">
+                    <button class="btn btn-outline" id="enterBtn">▶ ВОЙТИ</button>
+                    <button class="btn btn-primary" id="adminLoginBtn">🔑 АДМИН</button>
+                </div>
+                <div id="userBlock" style="display:none">
+                    <div class="user-avatar" id="headerAvatar">?</div>
+                    <span class="user-name" id="headerUsername"></span>
+                    <span class="user-badge" id="adminBadge" style="display:none">ADMIN</span>
+                    <button class="btn btn-outline btn-sm" id="logoutBtn">ВЫЙТИ</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- HOME -->
+        <div class="page active" id="page-home">
+            <section class="hero">
+                <div class="pixel-grid"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">✦ ZT-7 GAMES PLATFORM ✦</div>
+                    <h1 class="hero-title">
+                        <span class="glitch" data-text="ZT-7 GAMES">ZT-7 GAMES</span>
+                    </h1>
+                    <p class="hero-subtitle">Ретро игровая платформа нового поколения</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" id="heroBtn">▶ НАЧАТЬ ИГРАТЬ</button>
+                        <button class="btn btn-outline btn-lg" data-page-link="games">🎮 ВСЕ ИГРЫ</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <span class="stat-num" id="statGames">0</span>
+                            <span class="stat-label">ИГР</span>
+                        </div>
+                        <div class="stat-divider">|</div>
+                        <div class="stat">
+                            <span class="stat-num" id="statVisits">0</span>
+                            <span class="stat-label">ВИЗИТОВ</span>
+                        </div>
+                        <div class="stat-divider">|</div>
+                        <div class="stat">
+                            <span class="stat-num">∞</span>
+                            <span class="stat-label">ФАНА</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title">✦ НОВЫЕ ИГРЫ ✦</h2>
+                    <div class="section-line"></div>
+                </div>
+                <div class="games-grid" id="homeGames">
+                    <div class="empty-state">
+                        <div class="empty-icon">🎮</div>
+                        <p>Игры скоро появятся!</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- GAMES -->
+        <div class="page" id="page-games">
+            <div class="page-header">
+                <h2 class="page-title">🎮 ВСЕ ИГРЫ</h2>
+                <div class="page-line"></div>
+            </div>
+            <div class="games-filters">
+                <button class="filter-btn active" data-filter="all">ВСЕ</button>
+                <button class="filter-btn" data-filter="action">ЭКШН</button>
+                <button class="filter-btn" data-filter="rpg">РПГ</button>
+                <button class="filter-btn" data-filter="strategy">СТРАТЕГИЯ</button>
+                <button class="filter-btn" data-filter="puzzle">ГОЛОВОЛОМКА</button>
+                <button class="filter-btn" data-filter="adventure">ПРИКЛЮЧЕНИЯ</button>
+                <button class="filter-btn" data-filter="other">ДРУГОЕ</button>
+            </div>
+            <div class="games-grid-wrap">
+                <div class="games-grid" id="gamesGrid"></div>
+            </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div class="page" id="page-admin">
+            <div class="page-header">
+                <h2 class="page-title">⚙️ ПАНЕЛЬ АДМИНИСТРАТОРА</h2>
+                <div class="page-line"></div>
+                <div class="admin-greeting">Привет, <span id="adminName" class="admin-name-hl"></span>! 👋</div>
+            </div>
+            <div class="admin-layout">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="add-game">➕ ДОБАВИТЬ ИГРУ</button>
+                    <button class="admin-tab" data-tab="manage-games">🎮 УПРАВЛЕНИЕ</button>
+                </div>
+
+                <!-- ДОБАВИТЬ ИГРУ -->
+                <div class="admin-panel active" id="tab-add-game">
+                    <div class="admin-box">
+                        <h3 class="admin-box-title">➕ НОВАЯ ИГРА</h3>
+                        <form id="addGameForm">
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">НАЗВАНИЕ ИГРЫ *</label>
+                                    <input type="text" class="form-input" id="gameTitle" placeholder="Название игры..." required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">ВЕРСИЯ *</label>
+                                    <input type="text" class="form-input" id="gameVersion" placeholder="v1.0.0" required>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">ЖАНР *</label>
+                                    <select class="form-input" id="gameGenre" required>
+                                        <option value="">Выберите жанр...</option>
+                                        <option value="action">⚡ Экшн</option>
+                                        <option value="rpg">⚔️ РПГ</option>
+                                        <option value="strategy">♟️ Стратегия</option>
+                                        <option value="puzzle">🧩 Головоломка</option>
+                                        <option value="adventure">🗺️ Приключения</option>
+                                        <option value="other">🎯 Другое</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">СТАТУС</label>
+                                    <select class="form-input" id="gameStatus">
+                                        <option value="active">✅ Активна</option>
+                                        <option value="beta">🔶 Бета</option>
+                                        <option value="coming">⏳ Скоро</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">ОПИСАНИЕ *</label>
+                                <textarea class="form-input form-textarea" id="gameDesc" placeholder="Опишите игру..." required></textarea>
+                            </div>
+
+                            <!-- ИКОНКА -->
+                            <div class="form-group">
+                                <label class="form-label">ИКОНКА ИГРЫ</label>
+                                <div class="upload-tabs">
+                                    <button type="button" class="upload-tab active" data-utab="emoji">😀 EMOJI</button>
+                                    <button type="button" class="upload-tab" data-utab="file">📁 ФАЙЛ С ПК</button>
+                                </div>
+                                <!-- Emoji -->
+                                <div class="upload-panel active" id="upanel-emoji">
+                                    <div class="emoji-picker-wrap">
+                                        <input type="text" class="form-input emoji-input" id="gameIconEmoji" placeholder="Введи emoji: 🎮" maxlength="4">
+                                        <div class="emoji-preview" id="emojiPreview">🎮</div>
+                                    </div>
+                                    <div class="emoji-quick">
+                                        <span class="eq" data-e="🎮">🎮</span>
+                                        <span class="eq" data-e="⚔️">⚔️</span>
+                                        <span class="eq" data-e="🚀">🚀</span>
+                                        <span class="eq" data-e="🧩">🧩</span>
+                                        <span class="eq" data-e="🏆">🏆</span>
+                                        <span class="eq" data-e="💎">💎</span>
+                                        <span class="eq" data-e="🔥">🔥</span>
+                                        <span class="eq" data-e="⚡">⚡</span>
+                                        <span class="eq" data-e="🌟">🌟</span>
+                                        <span class="eq" data-e="👾">👾</span>
+                                        <span class="eq" data-e="🤖">🤖</span>
+                                        <span class="eq" data-e="🐉">🐉</span>
+                                        <span class="eq" data-e="🎯">🎯</span>
+                                        <span class="eq" data-e="🎲">🎲</span>
+                                        <span class="eq" data-e="🗡️">🗡️</span>
+                                        <span class="eq" data-e="🛸">🛸</span>
+                                    </div>
+                                </div>
+                                <!-- Файл иконки -->
+                                <div class="upload-panel" id="upanel-file">
+                                    <div class="file-drop-zone" id="iconDropZone">
+                                        <div class="fdz-icon">🖼️</div>
+                                        <div class="fdz-text">Перетащи картинку сюда</div>
+                                        <div class="fdz-sub">или нажми чтобы выбрать</div>
+                                        <div class="fdz-hint">PNG, JPG, GIF • макс 2MB</div>
+                                        <input type="file" class="file-input" id="iconFileInput" accept="image/*">
+                                    </div>
+                                    <div class="icon-preview-wrap" id="iconPreviewWrap" style="display:none">
+                                        <img class="icon-preview-img" id="iconPreviewImg" alt="icon">
+                                        <button type="button" class="icon-preview-remove" id="iconRemoveBtn">✕ УБРАТЬ</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ЦВЕТ -->
+                            <div class="form-group">
+                                <label class="form-label">ЦВЕТ КАРТОЧКИ</label>
+                                <div class="color-row">
+                                    <input type="color" class="form-color" id="gameColor" value="#ff6b35">
+                                    <div class="color-presets">
+                                        <div class="cp" style="background:#ff6b35" data-c="#ff6b35"></div>
+                                        <div class="cp" style="background:#ffd700" data-c="#ffd700"></div>
+                                        <div class="cp" style="background:#00ff88" data-c="#00ff88"></div>
+                                        <div class="cp" style="background:#ff00aa" data-c="#ff00aa"></div>
+                                        <div class="cp" style="background:#00aaff" data-c="#00aaff"></div>
+                                        <div class="cp" style="background:#aa00ff" data-c="#aa00ff"></div>
+                                        <div class="cp" style="background:#ff4466" data-c="#ff4466"></div>
+                                        <div class="cp" style="background:#44ffff" data-c="#44ffff"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ОБЛОЖКА -->
+                            <div class="form-group">
+                                <label class="form-label">ОБЛОЖКА (БАННЕР)</label>
+                                <div class="banner-drop-zone" id="bannerDropZone">
+                                    <div class="bdz-content" id="bdzContent">
+                                        <div class="fdz-icon">🖼️</div>
+                                        <div class="fdz-text">Перетащи обложку сюда</div>
+                                        <div class="fdz-sub">или нажми чтобы выбрать файл</div>
+                                        <div class="fdz-hint">PNG, JPG, GIF • макс 5MB • рекомендуется 800×400</div>
+                                    </div>
+                                    <img class="banner-preview-img" id="bannerPreviewImg" style="display:none" alt="banner">
+                                    <button type="button" class="banner-remove-btn" id="bannerRemoveBtn" style="display:none">✕ УБРАТЬ</button>
+                                    <input type="file" class="file-input" id="bannerFileInput" accept="image/*">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">ТЕГИ (через запятую)</label>
+                                <input type="text" class="form-input" id="gameTags" placeholder="мультиплеер, 2D, ретро...">
+                                <div class="tag-quick">
+                                    <span class="tq" data-t="мультиплеер">мультиплеер</span>
+                                    <span class="tq" data-t="одиночная">одиночная</span>
+                                    <span class="tq" data-t="2D">2D</span>
+                                    <span class="tq" data-t="3D">3D</span>
+                                    <span class="tq" data-t="ретро">ретро</span>
+                                    <span class="tq" data-t="пиксели">пиксели</span>
+                                    <span class="tq" data-t="бесплатно">бесплатно</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">СПИСОК ИЗМЕНЕНИЙ</label>
+                                <textarea class="form-input form-textarea" id="gameChangelog" placeholder="• Добавлен новый уровень&#10;• Исправлены баги&#10;• Улучшена графика"></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-outline" id="previewBtn">👁 ПРЕДПРОСМОТР</button>
+                                <button type="submit" class="btn btn-primary">➕ ДОБАВИТЬ ИГРУ</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- УПРАВЛЕНИЕ ИГРАМИ -->
+                <div class="admin-panel" id="tab-manage-games">
+                    <div class="admin-box">
+                        <h3 class="admin-box-title">🎮 СПИСОК ИГР (<span id="gamesCount">0</span>)</h3>
+                        <div id="manageGamesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-logo">ZT-7 <span>GAMES</span></div>
+            <p class="footer-text">© 2024 ZT-7 Games • Ретро игровая платформа</p>
+            <div class="footer-px">⬛🟥🟧🟨🟩🟦🟪⬛</div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛКА ВОЙТИ -->
+    <div class="modal-overlay" id="enterModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">▶ ВОЙТИ НА САЙТ</h3>
+                <button class="modal-close" data-close="enterModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon-big">🎮</div>
+                <p class="modal-desc">Введи своё имя чтобы войти на платформу</p>
+                <div class="form-group">
+                    <label class="form-label">ТВОЁ ИМЯ</label>
+                    <input type="text" class="form-input" id="enterName" placeholder="Введи имя..." maxlength="20" autocomplete="off">
+                </div>
+                <div class="form-error" id="enterError"></div>
+                <button class="btn btn-primary btn-full" id="enterSubmitBtn">▶ ВОЙТИ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА АДМИН -->
+    <div class="modal-overlay" id="adminLoginModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🔑 ВХОД АДМИНИСТРАТОРА</h3>
+                <button class="modal-close" data-close="adminLoginModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-icon-big">⚙️</div>
+                <p class="modal-desc">Введи имя и секретный пароль</p>
+                <div class="form-group">
+                    <label class="form-label">ТВОЁ ИМЯ</label>
+                    <input type="text" class="form-input" id="adminNameInput" placeholder="Введи имя..." maxlength="20" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">СЕКРЕТНЫЙ ПАРОЛЬ</label>
+                    <div class="pass-wrap">
+                        <input type="password" class="form-input" id="adminPassInput" placeholder="••••••••••••">
+                        <button type="button" class="pass-eye" id="passEye">👁</button>
+                    </div>
+                </div>
+                <div class="form-error" id="adminError"></div>
+                <button class="btn btn-primary btn-full" id="adminSubmitBtn">🔑 ВОЙТИ КАК АДМИНИСТРАТОР</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ИГРЫ -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal modal-wide">
+            <div class="modal-header">
+                <h3 class="modal-title" id="gameModalTitle">🎮</h3>
+                <button class="modal-close" data-close="gameModal">✕</button>
+            </div>
+            <div id="gameModalBody"></div>
+        </div>
+    </div>
+
+    <!-- УВЕДОМЛЕНИЕ -->
+    <div class="notif" id="notif">
+        <span id="notifIcon">✓</span>
+        <span id="notifText"></span>
+    </div>
+
+    <!-- ЛОАДЕР -->
+    <div class="loader-wrap" id="loaderWrap" style="display:none">
+        <div class="loader-box">
+            <div class="loader-text" id="loaderText">ЗАГРУЗКА...</div>
+            <div class="loader-dots">
+                <div class="ld"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

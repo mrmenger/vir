@@ -1,383 +1,338 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>ZT-7 Games</title>
-  <link rel="stylesheet" href="style.css"/>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZT-7 Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="scanlines"></div>
+    <div class="scanlines"></div>
 
-  <!-- HEADER -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="logo" id="logoBtn" title="ZT-7 Games">
-        <span class="logo-pixel">▓</span>
-        <span class="logo-text">ZT-7 <span class="logo-verse">GAMES</span></span>
-        <span class="logo-pixel">▓</span>
-      </div>
-
-      <nav class="nav">
-        <a href="#" class="nav-link active" data-page="home">🏠 ГЛАВНАЯ</a>
-        <a href="#" class="nav-link" data-page="games">🎮 ИГРЫ</a>
-        <a href="#" class="nav-link" data-page="admin" id="adminNavLink" style="display:none">⚙️ АДМИН</a>
-      </nav>
-
-      <div class="header-right">
-        <!-- guest -->
-        <div id="guestBlock">
-          <button class="btn btn-outline" id="enterBtn">▶ ВОЙТИ</button>
-          <button class="btn btn-primary" id="adminLoginBtn">🔑 АДМИН</button>
-        </div>
-
-        <!-- user -->
-        <div id="userBlock" style="display:none">
-          <div class="user-avatar" id="headerAvatar">?</div>
-          <span class="user-name" id="headerUsername"></span>
-          <span class="user-badge" id="adminBadge" style="display:none">ADMIN</span>
-          <button class="btn btn-outline btn-sm" id="logoutBtn">ВЫЙТИ</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main class="main">
-
-    <!-- HOME -->
-    <section class="page active" id="page-home">
-      <div class="hero">
-        <div class="pixel-grid"></div>
-        <div class="hero-content">
-          <div class="hero-badge">✦ ZT-7 GAMES PLATFORM ✦</div>
-          <h1 class="hero-title">
-            <span class="glitch" data-text="ZT-7 GAMES">ZT-7 GAMES</span>
-          </h1>
-          <p class="hero-subtitle">Ретро игровая платформа</p>
-          <div class="hero-buttons">
-            <button class="btn btn-primary btn-lg" id="heroBtn">▶ ИГРАТЬ</button>
-            <button class="btn btn-outline btn-lg" data-page-link="games">🎮 ВСЕ ИГРЫ</button>
-          </div>
-
-          <div class="hero-stats">
-            <div class="stat">
-              <span class="stat-num" id="statGames">0</span>
-              <span class="stat-label">ИГР</span>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo" id="logoBtn">▓ ZT-7 <span>GAMES</span> ▓</div>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-page="home">🏠 ГЛАВНАЯ</a>
+                <a href="#" class="nav-link" data-page="games">🎮 ИГРЫ</a>
+                <a href="#" class="nav-link" data-page="admin" id="adminNav" style="display:none">⚙️ АДМИН</a>
+            </nav>
+            <div id="guestBlock" style="display:flex;gap:8px">
+                <button class="btn btn-outline" id="loginBtn">ВОЙТИ</button>
+                <button class="btn btn-primary" id="regBtn">РЕГИСТРАЦИЯ</button>
             </div>
-            <div class="stat-divider">|</div>
-            <div class="stat">
-              <span class="stat-num" id="statVisits">0</span>
-              <span class="stat-label">ВИЗИТОВ</span>
+            <div id="userBlock" style="display:none;align-items:center;gap:10px">
+                <div class="user-avatar" id="headerAvatar">?</div>
+                <div>
+                    <div class="user-name" id="headerUsername"></div>
+                    <div class="user-email" id="headerEmail"></div>
+                </div>
+                <span class="user-badge" id="adminBadge" style="display:none">ADMIN</span>
+                <button class="btn btn-outline btn-sm" id="logoutBtn">ВЫЙТИ</button>
             </div>
-            <div class="stat-divider">|</div>
-            <div class="stat">
-              <span class="stat-num">∞</span>
-              <span class="stat-label">ФАНА</span>
+        </div>
+    </header>
+
+    <main class="main">
+
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+            <div class="hero">
+                <div class="pixel-grid"></div>
+                <div class="hero-content">
+                    <div class="hero-badge">✦ ZT-7 GAMES PLATFORM ✦</div>
+                    <h1 class="glitch" data-text="ZT-7 GAMES">ZT-7 GAMES</h1>
+                    <p class="hero-subtitle">Ретро игровая платформа нового поколения</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary btn-lg" id="heroPlay">▶ ИГРАТЬ</button>
+                        <button class="btn btn-outline btn-lg" data-page-link="games">🎮 ВСЕ ИГРЫ</button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item"><span class="stat-num" id="statGames">0</span><span class="stat-label">ИГР</span></div>
+                        <span class="stat-div">|</span>
+                        <div class="stat-item"><span class="stat-num" id="statUsers">0</span><span class="stat-label">ИГРОКОВ</span></div>
+                        <span class="stat-div">|</span>
+                        <div class="stat-item"><span class="stat-num">∞</span><span class="stat-label">ФАНА</span></div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </div>
+            <div class="home-games-section">
+                <h2 class="section-title">✦ НОВИНКИ ✦</h2>
+                <div class="section-line"></div>
+                <div class="games-grid" id="homeGames"></div>
+            </div>
+        </section>
 
-      <div class="section">
-        <div class="section-header">
-          <h2 class="section-title">✦ НОВЫЕ ИГРЫ ✦</h2>
-          <div class="section-line"></div>
-        </div>
-        <div class="games-grid" id="homeGames"></div>
-      </div>
-    </section>
+        <!-- GAMES -->
+        <section class="page" id="page-games">
+            <div class="page-head">
+                <h1 class="page-title">🎮 ВСЕ ИГРЫ</h1>
+                <div class="page-line"></div>
+            </div>
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">ВСЕ</button>
+                <button class="filter-btn" data-filter="action">ЭКШН</button>
+                <button class="filter-btn" data-filter="rpg">РПГ</button>
+                <button class="filter-btn" data-filter="strategy">СТРАТЕГИЯ</button>
+                <button class="filter-btn" data-filter="puzzle">ГОЛОВОЛОМКА</button>
+                <button class="filter-btn" data-filter="adventure">ПРИКЛЮЧЕНИЯ</button>
+                <button class="filter-btn" data-filter="other">ДРУГОЕ</button>
+            </div>
+            <div class="games-grid-wrap">
+                <div class="games-grid" id="gamesGrid"></div>
+            </div>
+        </section>
 
-    <!-- GAMES -->
-    <section class="page" id="page-games">
-      <div class="page-header">
-        <h2 class="page-title">🎮 ВСЕ ИГРЫ</h2>
-        <div class="page-line"></div>
-      </div>
-
-      <div class="games-filters">
-        <button class="filter-btn active" data-filter="all">ВСЕ</button>
-        <button class="filter-btn" data-filter="action">ЭКШН</button>
-        <button class="filter-btn" data-filter="rpg">РПГ</button>
-        <button class="filter-btn" data-filter="strategy">СТРАТЕГИЯ</button>
-        <button class="filter-btn" data-filter="puzzle">ГОЛОВОЛОМКА</button>
-        <button class="filter-btn" data-filter="adventure">ПРИКЛЮЧЕНИЯ</button>
-        <button class="filter-btn" data-filter="other">ДРУГОЕ</button>
-      </div>
-
-      <div class="games-grid-wrap">
-        <div class="games-grid" id="gamesGrid"></div>
-      </div>
-    </section>
-
-    <!-- ADMIN -->
-    <section class="page" id="page-admin">
-      <div class="page-header">
-        <h2 class="page-title">⚙️ ПАНЕЛЬ АДМИНИСТРАТОРА</h2>
-        <div class="page-line"></div>
-        <div class="admin-greeting">Привет, <span id="adminName" class="admin-name-hl"></span>! 👋</div>
-      </div>
-
-      <div class="admin-layout">
-        <div class="admin-tabs">
-          <button class="admin-tab active" data-tab="add-game">➕ ДОБАВИТЬ ИГРУ</button>
-          <button class="admin-tab" data-tab="manage-games">🎮 УПРАВЛЕНИЕ</button>
-        </div>
-
-        <!-- add game -->
-        <div class="admin-panel active" id="tab-add-game">
-          <div class="admin-box">
-            <h3 class="admin-box-title">➕ НОВАЯ ИГРА</h3>
-
-            <form id="addGameForm">
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">НАЗВАНИЕ ИГРЫ *</label>
-                  <input class="form-input" id="gameTitle" type="text" required maxlength="60" placeholder="Например: Pixel Arena"/>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">ВЕРСИЯ *</label>
-                  <input class="form-input" id="gameVersion" type="text" required maxlength="30" placeholder="v1.0.0"/>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label class="form-label">ЖАНР *</label>
-                  <select class="form-input" id="gameGenre" required>
-                    <option value="">Выберите...</option>
-                    <option value="action">Экшн</option>
-                    <option value="rpg">РПГ</option>
-                    <option value="strategy">Стратегия</option>
-                    <option value="puzzle">Головоломка</option>
-                    <option value="adventure">Приключения</option>
-                    <option value="other">Другое</option>
-                  </select>
-                </div>
-                <div class="form-group">
-                  <label class="form-label">СТАТУС</label>
-                  <select class="form-input" id="gameStatus">
-                    <option value="active">✅ Активна</option>
-                    <option value="beta">🔶 Бета</option>
-                    <option value="coming">⏳ Скоро</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label class="form-label">ОПИСАНИЕ *</label>
-                <textarea class="form-input form-textarea" id="gameDesc" required placeholder="Опиши игру..."></textarea>
-              </div>
-
-              <div class="form-row">
-                <!-- ICON -->
-                <div class="form-group">
-                  <label class="form-label">ИКОНКА (emoji или файл)</label>
-
-                  <div class="upload-tabs">
-                    <button type="button" class="upload-tab active" data-utab="emoji">😀 EMOJI</button>
-                    <button type="button" class="upload-tab" data-utab="file">🖼️ ФАЙЛ</button>
-                  </div>
-
-                  <!-- emoji -->
-                  <div class="upload-panel active" id="upanel-emoji">
-                    <div class="emoji-picker-wrap">
-                      <input class="form-input emoji-input" id="gameIconEmoji" type="text" maxlength="4" value="🎮" placeholder="Введите emoji"/>
-                      <div class="emoji-preview" id="emojiPreview">🎮</div>
+        <!-- PROFILE -->
+        <section class="page" id="page-profile">
+            <div class="page-head">
+                <h1 class="page-title">👤 МОЙ ПРОФИЛЬ</h1>
+                <div class="page-line"></div>
+            </div>
+            <div class="profile-wrap">
+                <div class="profile-card">
+                    <div class="profile-avatar" id="profileAvatar">?</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Username</div>
+                        <div class="profile-email-txt" id="profileEmailTxt">email</div>
+                        <div class="profile-role" id="profileRole">🎮 ИГРОК</div>
+                        <div class="profile-since" id="profileSince"></div>
                     </div>
-                    <div class="emoji-quick">
-                      <span class="eq" data-e="🎮">🎮</span>
-                      <span class="eq" data-e="⚔️">⚔️</span>
-                      <span class="eq" data-e="🚀">🚀</span>
-                      <span class="eq" data-e="🧩">🧩</span>
-                      <span class="eq" data-e="🏆">🏆</span>
-                      <span class="eq" data-e="🎲">🎲</span>
-                      <span class="eq" data-e="👾">👾</span>
-                      <span class="eq" data-e="🤖">🤖</span>
-                      <span class="eq" data-e="🌟">🌟</span>
-                    </div>
-                  </div>
+                </div>
+            </div>
+        </section>
 
-                  <!-- file -->
-                  <div class="upload-panel" id="upanel-file">
-                    <div class="file-drop-zone" id="iconDropZone">
-                      <div class="fdz-icon">🖼️</div>
-                      <div class="fdz-text">Перетащи иконку</div>
-                      <div class="fdz-sub">или нажми</div>
-                      <div class="fdz-hint">PNG/JPG/GIF • макс 2MB</div>
-                      <input type="file" class="file-input" id="iconFileInput" accept="image/*">
-                    </div>
-                    <div class="icon-preview-wrap" id="iconPreviewWrap" style="display:none">
-                      <img class="icon-preview-img" id="iconPreviewImg" alt="icon"/>
-                      <button type="button" class="icon-preview-remove" id="iconRemoveBtn">✕ УБРАТЬ</button>
-                    </div>
-                  </div>
+        <!-- ADMIN -->
+        <section class="page" id="page-admin">
+            <div class="page-head">
+                <h1 class="page-title">⚙️ ПАНЕЛЬ АДМИНИСТРАТОРА</h1>
+                <div class="page-line"></div>
+                <p class="admin-welcome">Привет, <strong id="adminNameEl"></strong>! 👋</p>
+            </div>
+            <div class="admin-layout">
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="add">➕ ДОБАВИТЬ ИГРУ</button>
+                    <button class="admin-tab" data-tab="manage">🎮 УПРАВЛЕНИЕ</button>
+                    <button class="admin-tab" data-tab="users">👥 ПОЛЬЗОВАТЕЛИ</button>
                 </div>
 
-                <!-- COLOR -->
+                <!-- ADD GAME -->
+                <div class="panel active" id="tab-add">
+                    <form id="addForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">НАЗВАНИЕ *</label>
+                                <input class="field" id="gTitle" type="text" required placeholder="Название игры...">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ВЕРСИЯ *</label>
+                                <input class="field" id="gVersion" type="text" required placeholder="v1.0.0">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">ЖАНР *</label>
+                                <select class="field" id="gGenre" required>
+                                    <option value="">Выберите...</option>
+                                    <option value="action">Экшн</option>
+                                    <option value="rpg">РПГ</option>
+                                    <option value="strategy">Стратегия</option>
+                                    <option value="puzzle">Головоломка</option>
+                                    <option value="adventure">Приключения</option>
+                                    <option value="other">Другое</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">СТАТУС</label>
+                                <select class="field" id="gStatus">
+                                    <option value="active">✅ Активна</option>
+                                    <option value="beta">🔶 Бета</option>
+                                    <option value="coming">⏳ Скоро</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ОПИСАНИЕ *</label>
+                            <textarea class="field area" id="gDesc" required placeholder="Описание игры..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">ИКОНКА (emoji)</label>
+                                <div class="emoji-row">
+                                    <input class="field emoji-fld" id="gIcon" value="🎮" maxlength="4">
+                                    <div class="emoji-prev" id="emojiPrev">🎮</div>
+                                </div>
+                                <div class="emoji-quick">
+                                    <span class="eq" data-e="🎮">🎮</span><span class="eq" data-e="⚔️">⚔️</span>
+                                    <span class="eq" data-e="🚀">🚀</span><span class="eq" data-e="🧩">🧩</span>
+                                    <span class="eq" data-e="🏆">🏆</span><span class="eq" data-e="👾">👾</span>
+                                    <span class="eq" data-e="🤖">🤖</span><span class="eq" data-e="🔥">🔥</span>
+                                    <span class="eq" data-e="💎">💎</span><span class="eq" data-e="🐉">🐉</span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ЦВЕТ КАРТОЧКИ</label>
+                                <input type="color" class="color-inp" id="gColor" value="#ff6b35">
+                                <div class="color-presets">
+                                    <span class="cp" style="background:#ff6b35" data-c="#ff6b35"></span>
+                                    <span class="cp" style="background:#ffd700" data-c="#ffd700"></span>
+                                    <span class="cp" style="background:#00ff88" data-c="#00ff88"></span>
+                                    <span class="cp" style="background:#00aaff" data-c="#00aaff"></span>
+                                    <span class="cp" style="background:#ff44aa" data-c="#ff44aa"></span>
+                                    <span class="cp" style="background:#aa44ff" data-c="#aa44ff"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ОБЛОЖКА (картинка)</label>
+                            <div class="drop-zone" id="bannerDrop">
+                                <div class="dz-inner">
+                                    <div class="dz-icon">🖼️</div>
+                                    <div class="dz-text">Перетащи или нажми</div>
+                                    <div class="dz-hint">PNG/JPG • макс 400KB</div>
+                                </div>
+                                <img id="bannerPreview" style="display:none;width:100%;max-height:200px;object-fit:cover" alt="">
+                                <button type="button" class="dz-remove" id="bannerRemove" style="display:none">✕ УБРАТЬ</button>
+                                <input type="file" id="bannerFile" accept="image/*">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">🔗 ССЫЛКА НА СКАЧИВАНИЕ</label>
+                            <input class="field" id="gDownload" type="url" placeholder="https://...">
+                            <div class="field-hint">Оставь пустым — кнопки скачивания не будет</div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ТЕГИ</label>
+                            <input class="field" id="gTags" placeholder="ретро, мультиплеер, 2D...">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">СПИСОК ИЗМЕНЕНИЙ</label>
+                            <textarea class="field area-sm" id="gChangelog" placeholder="• Что нового..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;font-size:11px;padding:14px">➕ ДОБАВИТЬ ИГРУ</button>
+                    </form>
+                </div>
+
+                <!-- MANAGE GAMES -->
+                <div class="panel" id="tab-manage">
+                    <h3 class="panel-title">🎮 СПИСОК ИГР (<span id="gameCount">0</span>)</h3>
+                    <div id="manageList"></div>
+                </div>
+
+                <!-- USERS -->
+                <div class="panel" id="tab-users">
+                    <h3 class="panel-title">👥 ПОЛЬЗОВАТЕЛИ (<span id="usersCount">0</span>)</h3>
+                    <div class="users-stats">
+                        <div class="ustat"><span class="ustat-num" id="ustatAll">0</span><span class="ustat-label">ВСЕГО</span></div>
+                        <div class="ustat"><span class="ustat-num" id="ustatAdmins">0</span><span class="ustat-label">АДМИНОВ</span></div>
+                        <div class="ustat"><span class="ustat-num" id="ustatPlayers">0</span><span class="ustat-label">ИГРОКОВ</span></div>
+                    </div>
+                    <input class="field" id="usersSearch" placeholder="🔍 Поиск по нику или email..." style="margin-bottom:16px">
+                    <div id="usersList"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-logo">ZT-7 <span>GAMES</span></div>
+        <p>© 2024 ZT-7 Games • Ретро игровая платформа</p>
+        <div class="footer-px">⬛🟥🟧🟨🟩🟦🟪⬛</div>
+    </footer>
+
+    <!-- MODAL: LOGIN -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <div class="m-head">
+                <span>🔑 ВХОД</span>
+                <button class="m-close" data-m="loginModal">✕</button>
+            </div>
+            <div class="m-body">
+                <div class="m-icon">🎮</div>
                 <div class="form-group">
-                  <label class="form-label">ЦВЕТ КАРТОЧКИ</label>
-                  <input type="color" class="form-color" id="gameColor" value="#ff6b35">
-                  <div class="color-presets">
-                    <div class="cp" style="background:#ff6b35" data-c="#ff6b35"></div>
-                    <div class="cp" style="background:#ffd700" data-c="#ffd700"></div>
-                    <div class="cp" style="background:#00ff88" data-c="#00ff88"></div>
-                    <div class="cp" style="background:#ff00aa" data-c="#ff00aa"></div>
-                    <div class="cp" style="background:#00aaff" data-c="#00aaff"></div>
-                    <div class="cp" style="background:#aa00ff" data-c="#aa00ff"></div>
-                  </div>
+                    <label class="form-label">EMAIL</label>
+                    <input class="field" id="loginEmail" type="email" placeholder="your@email.com">
                 </div>
-              </div>
-
-              <!-- BANNER -->
-              <div class="form-group">
-                <label class="form-label">ОБЛОЖКА (БАННЕР) *</label>
-                <div class="banner-drop-zone" id="bannerDropZone">
-                  <div class="bdz-content" id="bdzContent">
-                    <div class="fdz-icon">🖼️</div>
-                    <div class="fdz-text">Перетащи баннер</div>
-                    <div class="fdz-sub">или нажми</div>
-                    <div class="fdz-hint">PNG/JPG/GIF • макс 5MB</div>
-                  </div>
-
-                  <img class="banner-preview-img" id="bannerPreviewImg" style="display:none" alt="banner"/>
-                  <button type="button" class="banner-remove-btn" id="bannerRemoveBtn" style="display:none">✕ УБРАТЬ</button>
-
-                  <input type="file" class="file-input" id="bannerFileInput" accept="image/*">
+                <div class="form-group">
+                    <label class="form-label">ПАРОЛЬ</label>
+                    <div class="pass-wrap">
+                        <input class="field" id="loginPass" type="password" placeholder="••••••••">
+                        <button type="button" class="pass-eye" id="loginEye">👁</button>
+                    </div>
                 </div>
-              </div>
-
-              <!-- NEW: download url -->
-              <div class="form-group">
-                <label class="form-label">🔗 ССЫЛКА НА СКАЧИВАНИЕ (ZIP/EXE/APK и т.д.)</label>
-                <input
-                  type="url"
-                  class="form-input"
-                  id="gameDownloadUrl"
-                  placeholder="https://example.com/game.zip"
-                  maxlength="500"
-                />
-                <div class="tag-hint">Оставь пустым — кнопка “Скачать” не появится.</div>
-              </div>
-
-              <!-- TAGS -->
-              <div class="form-group">
-                <label class="form-label">ТЕГИ (через запятую)</label>
-                <input type="text" class="form-input" id="gameTags" placeholder="мультиплеер, 2D, ретро...">
-              </div>
-
-              <!-- CHANGELOG -->
-              <div class="form-group">
-                <label class="form-label">СПИСОК ИЗМЕНЕНИЙ</label>
-                <textarea class="form-input form-textarea" id="gameChangelog" placeholder="• Что нового..."></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button type="submit" class="btn btn-primary">➕ ДОБАВИТЬ ИГРУ</button>
-              </div>
-            </form>
-          </div>
+                <div class="form-error" id="loginError"></div>
+                <button class="btn btn-primary btn-full" id="loginSubmit">🔑 ВОЙТИ</button>
+                <p class="form-switch">Нет аккаунта? <a href="#" id="toReg">ЗАРЕГИСТРИРОВАТЬСЯ</a></p>
+            </div>
         </div>
+    </div>
 
-        <!-- manage -->
-        <div class="admin-panel" id="tab-manage-games">
-          <div class="admin-box">
-            <h3 class="admin-box-title">🎮 СПИСОК ИГР (<span id="gamesCount">0</span>)</h3>
-            <div id="manageGamesList"></div>
-          </div>
+    <!-- MODAL: REGISTER -->
+    <div class="modal-overlay" id="regModal">
+        <div class="modal">
+            <div class="m-head">
+                <span>📝 РЕГИСТРАЦИЯ</span>
+                <button class="m-close" data-m="regModal">✕</button>
+            </div>
+            <div class="m-body">
+                <div class="m-icon">✨</div>
+                <div class="form-group">
+                    <label class="form-label">ИМЯ (НИКНЕЙМ) *</label>
+                    <input class="field" id="regName" type="text" placeholder="Например: PixelHero" maxlength="20">
+                    <div class="field-hint">3-20 символов</div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">EMAIL *</label>
+                    <input class="field" id="regEmail" type="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ПАРОЛЬ *</label>
+                    <div class="pass-wrap">
+                        <input class="field" id="regPass" type="password" placeholder="Минимум 6 символов">
+                        <button type="button" class="pass-eye" id="regEye">👁</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">ПОВТОРИТЕ ПАРОЛЬ *</label>
+                    <input class="field" id="regPass2" type="password" placeholder="Повторите пароль">
+                </div>
+                <div class="form-error" id="regError"></div>
+                <button class="btn btn-primary btn-full" id="regSubmit">📝 СОЗДАТЬ АККАУНТ</button>
+                <p class="form-switch">Уже есть аккаунт? <a href="#" id="toLogin">ВОЙТИ</a></p>
+            </div>
         </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-logo">ZT-7 <span>GAMES</span></div>
-      <div class="footer-text">© 2024 ZT-7 Games</div>
-      <div class="footer-px">⬛🟥🟧🟨🟩🟦🟪⬛</div>
     </div>
-  </footer>
 
-  <!-- MODAL: enter -->
-  <div class="modal-overlay" id="enterModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title">▶ ВОЙТИ НА САЙТ</h3>
-        <button class="modal-close" data-close="enterModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-icon-big">🎮</div>
-        <p class="modal-desc">Введи своё имя</p>
-        <div class="form-group">
-          <label class="form-label">ТВОЁ ИМЯ</label>
-          <input class="form-input" id="enterName" type="text" placeholder="Например: Player1" maxlength="20" autocomplete="off">
+    <!-- MODAL: GAME -->
+    <div class="modal-overlay" id="gameModal">
+        <div class="modal modal-lg">
+            <div class="m-head">
+                <span id="gmTitle">🎮</span>
+                <button class="m-close" data-m="gameModal">✕</button>
+            </div>
+            <div id="gmBody" class="m-body" style="padding:0"></div>
         </div>
-        <div class="form-error" id="enterError"></div>
-        <button class="btn btn-primary btn-full" id="enterSubmitBtn" type="button">▶ ВОЙТИ</button>
-      </div>
     </div>
-  </div>
 
-  <!-- MODAL: admin login -->
-  <div class="modal-overlay" id="adminLoginModal">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title">🔑 АДМИН-ПАНЕЛЬ</h3>
-        <button class="modal-close" data-close="adminLoginModal">✕</button>
-      </div>
-      <div class="modal-body">
-        <div class="modal-icon-big">⚙️</div>
-        <p class="modal-desc">Имя + пароль администратора</p>
+    <!-- NOTIF -->
+    <div class="notif" id="notif">
+        <span id="notifIco">✓</span>
+        <span id="notifTxt"></span>
+    </div>
 
-        <div class="form-group">
-          <label class="form-label">ТВОЁ ИМЯ</label>
-          <input class="form-input" id="adminNameInput" type="text" placeholder="Например: Admin" maxlength="20" autocomplete="off">
+    <!-- LOADER -->
+    <div class="loader-wrap" id="loaderWrap" style="display:none">
+        <div class="loader-box">
+            <div class="loader-text" id="loaderText">ЗАГРУЗКА...</div>
+            <div class="loader-dots"><div class="ld"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div></div>
         </div>
-
-        <div class="form-group">
-          <label class="form-label">СЕКРЕТНЫЙ ПАРОЛЬ</label>
-          <div class="pass-wrap">
-            <input class="form-input" type="password" id="adminPassInput" placeholder="••••••••••••" autocomplete="off">
-            <button type="button" class="pass-eye" id="passEye">👁</button>
-          </div>
-        </div>
-
-        <div class="form-error" id="adminError"></div>
-        <button class="btn btn-primary btn-full" id="adminSubmitBtn" type="button">🔑 ВОЙТИ</button>
-      </div>
     </div>
-  </div>
 
-  <!-- MODAL: game view -->
-  <div class="modal-overlay" id="gameModal">
-    <div class="modal modal-wide">
-      <div class="modal-header">
-        <h3 class="modal-title" id="gameModalTitle">🎮 ИГРА</h3>
-        <button class="modal-close" data-close="gameModal">✕</button>
-      </div>
-      <div class="modal-body" id="gameModalBody"></div>
-    </div>
-  </div>
-
-  <!-- NOTIF -->
-  <div class="notif" id="notif">
-    <span id="notifIcon">✓</span>
-    <span id="notifText"></span>
-  </div>
-
-  <!-- LOADER -->
-  <div class="loader-wrap" id="loaderWrap" style="display:none">
-    <div class="loader-box">
-      <div class="loader-text" id="loaderText">ЗАГРУЗКА...</div>
-      <div class="loader-dots">
-        <div class="ld"></div><div class="ld"></div><div class="ld"></div><div class="ld"></div>
-      </div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
